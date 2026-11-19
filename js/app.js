@@ -77,7 +77,7 @@ const fade = $('bottom-fade');
 const dot = h('span', { class: 'tab-dot', 'aria-hidden': 'true' });
 const tabEls = {};
 function buildTabs() {
-  clear(tabbar).append(dot);
+  clear(tabbar).append(dot, h('div', { class: 'side-brand', 'aria-hidden': 'true' }, h('i'), 'Animore'));
   TABS.forEach(([key, ic], i) => {
     const content = key === 'profile' && store.auth?.avatar
       ? h('img', { class: 'avatar-mini', src: store.auth.avatar, alt: '', referrerpolicy: 'no-referrer' })

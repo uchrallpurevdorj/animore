@@ -1,7 +1,7 @@
 # Animore
 
 Anime info app (PWA). Pure HTML/CSS/JS, no build step. Data by AniList.
-Live at **https://animore.studio** · phone, tablet and desktop layouts · Mongolian / English · dark / light.
+Live at **https://animore.studio** · phone, tablet and desktop (1200px+ sidebar) layouts · Mongolian / English · dark / light.
 
 ## Run locally
     python3 -m http.server 8000   # then open http://localhost:8000

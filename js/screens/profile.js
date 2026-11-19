@@ -152,7 +152,8 @@ export function about() {
       h('div', { class: 'inforow' }, h('span', null, t('about.version')), h('span', { class: 'muted' }, APP_VERSION)),
       h('div', { class: 'inforow' }, h('span', null, t('about.source')), h('a', { class: 'muted', href: 'https://anilist.co', target: '_blank', rel: 'noopener noreferrer' }, 'AniList')),
       h('div', { class: 'inforow' }, h('span', null, t('about.developer')), h('span', { class: 'muted' }, 'IVE')),
-      h('button', { class: 'setrow', type: 'button', onclick: () => go('/profile/legal') }, h('span', { class: 'grow' }, t('about.legal')), h('span', { class: 'chev' }, icon('chev', 18)))),
+      h('button', { class: 'setrow', type: 'button', onclick: () => go('/profile/legal') }, h('span', { class: 'grow' }, t('about.legal')), h('span', { class: 'chev' }, icon('chev', 18))),
+      h('a', { class: 'setrow', href: 'privacy/', target: '_blank', rel: 'noopener' }, h('span', { class: 'grow' }, t('about.privacy')), h('span', { class: 'chev' }, icon('chev', 18)))),
     h('p', { class: 't-cap muted', style: { textAlign: 'center' } }, t('about.credit')));
   return root;
 }

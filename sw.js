@@ -1,10 +1,12 @@
 // Animore service worker: offline app shell. API data is cached by the app (localStorage), images by the HTTP cache.
-const VERSION = 'animore-v1.6.1';
+const VERSION = 'animore-v1.7.0';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/app.js', 'js/api.js', 'js/config.js', 'js/dom.js', 'js/i18n.js', 'js/router.js', 'js/store.js', 'js/ui.js', 'js/translate.js', 'js/sync.js',
   'js/screens/home.js', 'js/screens/search.js', 'js/screens/detail.js', 'js/screens/saved.js', 'js/screens/profile.js',
   'js/screens/profile-bell.js', 'js/screens/notifications.js', 'js/screens/list.js',
+  'js/lang/es.js', 'js/lang/ja.js', 'js/lang/ko.js', 'js/lang/zh.js', 'js/lang/de.js',
+  'icons/flags/mn.svg', 'icons/flags/en.svg', 'icons/flags/es.svg', 'icons/flags/ja.svg', 'icons/flags/ko.svg', 'icons/flags/zh.svg', 'icons/flags/de.svg',
   'privacy/', 'icons/icon.svg', 'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
   'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2', 'fonts/inter-latin-800-normal.woff2',
   'fonts/inter-cyrillic-400-normal.woff2', 'fonts/inter-cyrillic-500-normal.woff2', 'fonts/inter-cyrillic-600-normal.woff2', 'fonts/inter-cyrillic-700-normal.woff2', 'fonts/inter-cyrillic-800-normal.woff2',

@@ -1,5 +1,5 @@
 import { h } from '../dom.js';
-import { t } from '../i18n.js';
+import { t, lang, langInfo } from '../i18n.js';
 import { store } from '../store.js';
 import { navbar, emptyState } from '../ui.js';
 
@@ -10,7 +10,8 @@ export const NOTIFICATIONS = [
 
 function fmtDate(ts) {
   const d = new Date(ts);
-  if (store.settings.lang === 'en') return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const loc = langInfo(lang()).locale;
+  if (loc) { try { return d.toLocaleDateString(loc, { year: 'numeric', month: 'short', day: 'numeric' }); } catch { /* fall through */ } }
   const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`;
 }

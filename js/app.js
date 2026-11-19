@@ -1,5 +1,5 @@
 import { h, icon, logo, clear } from './dom.js';
-import { t, lang } from './i18n.js';
+import { t, lang, langInfo } from './i18n.js';
 import { store } from './store.js';
 import * as router from './router.js';
 import * as api from './api.js';
@@ -23,7 +23,7 @@ function applyTheme() {
   const pref = store.settings.theme;
   const eff = pref === 'system' ? (mq.matches ? 'dark' : 'light') : pref === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = eff;
-  document.documentElement.lang = lang();
+  document.documentElement.lang = langInfo(lang()).html;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', eff === 'dark' ? '#141414' : '#F7F7F8');
 }
 mq.addEventListener?.('change', () => { if (store.settings.theme === 'system') applyTheme(); });

@@ -1,5 +1,5 @@
 import { h, icon, img, clear } from '../dom.js';
-import { t, lang, genreName, formatName, statusName, seasonName, sourceName } from '../i18n.js';
+import { t, lang, langInfo, genreName, formatName, statusName, seasonName, sourceName } from '../i18n.js';
 import { store } from '../store.js';
 import { back } from '../router.js';
 import * as api from '../api.js';
@@ -134,7 +134,7 @@ function trailerCard(m) {
     h('div', { class: 'video' }, h('iframe', { src, title: m.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin' }))));
 }
 
-// Synopsis block. In Mongolian mode the English synopsis is machine-translated (and cached on the device).
+// Synopsis block. In every language except English the English synopsis is machine-translated (and cached on the device).
 function textBlock(text) {
   const desc = h('p', { class: 't-body desc' }, text);
   if (text.length <= 220) return desc;
@@ -152,7 +152,8 @@ function trNote(ic, text, linkText, onLink) {
 
 function descBlock(m, root) {
   if (!m.description) return h('p', { class: 't-body desc' }, t('detail.noDesc'));
-  if (lang() !== 'mn') return textBlock(m.description);
+  const tl = langInfo(lang()).tl;
+  if (!tl) return textBlock(m.description);    // English: show the original
   const wrap = h('div', { class: 'descwrap' });
   let mode = 'translating'; let tr = '';
   const render = () => {
@@ -169,10 +170,10 @@ function descBlock(m, root) {
   };
   function start() {
     mode = 'translating'; render();
-    translate(m.id, m.description).then(r => { if (!root.isConnected) return; tr = r; mode = 'translated'; render(); })
+    translate(m.id, m.description, tl).then(r => { if (!root.isConnected) return; tr = r; mode = 'translated'; render(); })
       .catch(() => { if (!root.isConnected) return; mode = 'failed'; render(); });
   }
-  const hit = cached(m.id, m.description);
+  const hit = cached(m.id, m.description, tl);
   if (hit) { tr = hit; mode = 'translated'; render(); } else start();
   return wrap;
 }

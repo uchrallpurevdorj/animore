@@ -1,6 +1,6 @@
 import { h, icon, logo } from '../dom.js';
 import { syncNow } from '../sync.js';
-import { t, relTime } from '../i18n.js';
+import { t, relTime, lang, langInfo, LANGS } from '../i18n.js';
 import { store } from '../store.js';
 import { go } from '../router.js';
 import { APP_VERSION, ANILIST_CLIENT_ID } from '../config.js';
@@ -109,7 +109,7 @@ export function profile() {
   const themeLabel = { dark: t('appearance.dark'), light: t('appearance.light'), system: t('appearance.system') }[store.settings.theme] || t('appearance.dark');
   right.append(h('div', { class: 'group' },
     setRow('moon', t('profile.appearance'), themeLabel, () => go('/profile/appearance')),
-    setRow('globe', t('profile.language'), store.settings.lang === 'en' ? 'English' : 'Монгол', () => go('/profile/language')),
+    setRow('globe', t('profile.language'), langInfo(lang()).name, () => go('/profile/language')),
     setRow('info', t('profile.about'), null, () => go('/profile/about'))));
 
   if (a) right.append(h('button', { class: 'btn danger block', type: 'button', onclick: logoutSheet }, icon('logout', 20), t('profile.logout')));
@@ -135,10 +135,13 @@ export function appearance() {
 export function language() {
   const root = h('div', { class: 'screen narrow' }, navbar(t('profile.language'), '/profile'));
   const list = h('div', { class: 'stack', style: { gap: '12px' }, role: 'radiogroup' });
-  [['mn', 'MN', t('lang.mn'), t('lang.mnSub')], ['en', 'EN', t('lang.en'), t('lang.enSub')]].forEach(([k, b, label, sub]) =>
-    list.append(h('button', { class: 'opt', type: 'button', role: 'radio', 'aria-checked': String(store.settings.lang === k), onclick: () => { store.setSetting('lang', k); refresh(); } },
-      h('span', { class: 'badge-lang' }, b), h('span', { class: 'txt' }, h('span', { class: 't-card' }, label), h('span', { class: 't-cap muted' }, sub)),
-      h('span', { class: 'radio' }, store.settings.lang === k ? icon('check', 14, { sw: 2.6 }) : null))));
+  LANGS.forEach(l => {
+    const sel = lang() === l.code;
+    list.append(h('button', { class: 'opt', type: 'button', role: 'radio', lang: l.html, 'aria-checked': String(sel), onclick: () => { store.setSetting('lang', l.code); refresh(); } },
+      h('span', { class: 'badge-lang' }, h('img', { src: `icons/flags/${l.code}.svg`, width: 40, height: 40, alt: '', decoding: 'async' })),
+      h('span', { class: 'txt' }, h('span', { class: 't-card' }, l.name), h('span', { class: 't-cap muted', lang: l.code === 'en' ? langInfo(lang()).html : 'en' }, l.sub || t('lang.enSub'))),
+      h('span', { class: 'radio' }, sel ? icon('check', 14, { sw: 2.6 }) : null)));
+  });
   root.append(list);
   return root;
 }

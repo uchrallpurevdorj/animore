@@ -1,4 +1,9 @@
 import { store } from './store.js';
+import es from './lang/es.js';
+import ja from './lang/ja.js';
+import ko from './lang/ko.js';
+import zh from './lang/zh.js';
+import de from './lang/de.js';
 
 const MN = {
   'nav.home': 'Нүүр', 'nav.search': 'Хайх', 'nav.saved': 'Хадгалсан', 'nav.profile': 'Профайл',
@@ -26,7 +31,7 @@ const MN = {
   'profile.loginFail': 'Нэвтэрч чадсангүй. Дахин оролдоно уу.', 'profile.loginOk': 'Нэвтэрлээ',
   'appearance.dark': 'Харанхуй', 'appearance.darkSub': 'Шөнийн горим, нүдэнд зөөлөн', 'appearance.light': 'Цайвар', 'appearance.lightSub': 'Өдрийн горим',
   'appearance.system': 'Төхөөрөмжийн дагуу', 'appearance.systemSub': 'Утасны тохиргоог дагана',
-  'lang.mn': 'Монгол', 'lang.mnSub': 'Mongolian', 'lang.en': 'English', 'lang.enSub': 'Англи хэл',
+  'lang.enSub': 'Англи хэл',
   'about.desc': 'Аниме мэдээлэл, тренд, шинэ улирлын жагсаалтыг нэг дор үзэх, дуртайгаа хадгалах апп.',
   'about.version': 'Хувилбар', 'about.source': 'Өгөгдлийн эх сурвалж', 'about.developer': 'Хөгжүүлэгч', 'about.legal': 'Эрх зүйн мэдээлэл', 'about.privacy': 'Нууцлалын бодлого',
   'about.credit': 'Data by AniList · Постер, зураг нь тухайн эзэмшигчийнх',
@@ -62,7 +67,7 @@ const MN = {
   'detail.trailerShort': 'Трэйлер', 'detail.trailerNeedNet': 'Трэйлер · интернэт хэрэгтэй', 'profile.loginNeedNet': 'Нэвтрэхэд интернэт хэрэгтэй',
   'search.needNet': 'Интернэт алга', 'search.needNetText': 'Хайхад интернэт хэрэгтэй. Холбогдсоны дараа дахин хайна уу.',
   'sec.seeAllTitle': 'Бүгд',
-  'tr.auto': 'Автоматаар орчуулсан', 'tr.showOrig': 'Эх хувийг харах', 'tr.orig': 'Эх хувь · English', 'tr.back': 'Монгол руу буцах',
+  'tr.auto': 'Автоматаар орчуулсан', 'tr.showOrig': 'Эх хувийг харах', 'tr.orig': 'Эх хувь · English', 'tr.back': 'Орчуулга руу буцах',
   'tr.ing': 'Орчуулж байна…', 'tr.fail': 'Орчуулж чадсангүй', 'tr.retry': 'Дахин оролдох',
 };
 const EN = {
@@ -91,7 +96,7 @@ const EN = {
   'profile.loginFail': "Couldn't sign in. Please try again.", 'profile.loginOk': 'Signed in',
   'appearance.dark': 'Dark', 'appearance.darkSub': 'Night mode, easy on the eyes', 'appearance.light': 'Light', 'appearance.lightSub': 'Day mode',
   'appearance.system': 'Match device', 'appearance.systemSub': 'Follows your phone setting',
-  'lang.mn': 'Монгол', 'lang.mnSub': 'Mongolian', 'lang.en': 'English', 'lang.enSub': 'English',
+  'lang.enSub': 'English',
   'about.desc': 'Browse anime info, trends and the new season in one place, and save your favourites.',
   'about.version': 'Version', 'about.source': 'Data source', 'about.developer': 'Developer', 'about.legal': 'Legal information', 'about.privacy': 'Privacy policy',
   'about.credit': 'Data by AniList · Posters and images belong to their owners',
@@ -127,10 +132,9 @@ const EN = {
   'detail.trailerShort': 'Trailer', 'detail.trailerNeedNet': 'Trailer · needs internet', 'profile.loginNeedNet': 'Signing in needs internet',
   'search.needNet': 'You are offline', 'search.needNetText': 'Search needs internet. Try again once you are connected.',
   'sec.seeAllTitle': 'All',
-  'tr.auto': 'Machine translated', 'tr.showOrig': 'Show original', 'tr.orig': 'Original · English', 'tr.back': 'Back to Mongolian',
+  'tr.auto': 'Machine translated', 'tr.showOrig': 'Show original', 'tr.orig': 'Original · English', 'tr.back': 'Back to translation',
   'tr.ing': 'Translating…', 'tr.fail': "Couldn't translate", 'tr.retry': 'Try again',
 };
-const DICT = { mn: MN, en: EN };
 
 export const GENRE_MN = {
   'Action': 'Үйлдэл', 'Adventure': 'Адал явдал', 'Comedy': 'Инээдмийн', 'Drama': 'Драма', 'Ecchi': 'Эччи', 'Fantasy': 'Уран зөгнөлт',
@@ -146,19 +150,42 @@ const SEASON_MN = { WINTER: 'Өвөл', SPRING: 'Хавар', SUMMER: 'Зун', 
 const SEASON_EN = { WINTER: 'Winter', SPRING: 'Spring', SUMMER: 'Summer', FALL: 'Fall' };
 const SOURCE_MN = { ORIGINAL: 'Эх бүтээл', MANGA: 'Манга', LIGHT_NOVEL: 'Лайт новел', VISUAL_NOVEL: 'Визуал новел', VIDEO_GAME: 'Тоглоом', OTHER: 'Бусад', NOVEL: 'Роман', WEB_NOVEL: 'Вэб новел', ANIME: 'Аниме', COMIC: 'Комик', DOUJINSHI: 'Додзинси', LIVE_ACTION: 'Кино', GAME: 'Тоглоом', MULTIMEDIA_PROJECT: 'Мультимедиа' };
 const SOURCE_EN = { ORIGINAL: 'Original', MANGA: 'Manga', LIGHT_NOVEL: 'Light novel', VISUAL_NOVEL: 'Visual novel', VIDEO_GAME: 'Video game', OTHER: 'Other', NOVEL: 'Novel', WEB_NOVEL: 'Web novel', ANIME: 'Anime', COMIC: 'Comic', DOUJINSHI: 'Doujinshi', LIVE_ACTION: 'Live action', GAME: 'Game', MULTIMEDIA_PROJECT: 'Multimedia' };
-const pick = (mn, en) => (lang() === 'en' ? en : mn);
 
-export function lang() { return store.settings.lang === 'en' ? 'en' : 'mn'; }
+// One pack per language: UI strings + names for AniList enums. English is the fallback for any missing key.
+const PACKS = {
+  mn: { ui: MN, genre: GENRE_MN, format: FORMAT_MN, status: STATUS_MN, season: SEASON_MN, source: SOURCE_MN },
+  en: { ui: EN, genre: {}, format: FORMAT_EN, status: STATUS_EN, season: SEASON_EN, source: SOURCE_EN },
+  es, ja, ko, zh, de,
+};
+
+// code -> display info. `name` is written in the language itself, `sub` is a small hint under it
+// (the English name; for English itself the UI shows its translation via 'lang.enSub').
+// `tl` is the target code for synopsis translation (null = no translation needed), `html` is the <html lang> value,
+// `locale` is for date formatting (null = our own YYYY.MM.DD).
+export const LANGS = [
+  { code: 'mn', name: 'Монгол', sub: 'Mongolian', tl: 'mn', html: 'mn', locale: null },
+  { code: 'en', name: 'English', sub: null, tl: null, html: 'en', locale: 'en-US' },
+  { code: 'es', name: 'Español', sub: 'Spanish', tl: 'es', html: 'es', locale: 'es-ES' },
+  { code: 'ja', name: '日本語', sub: 'Japanese', tl: 'ja', html: 'ja', locale: 'ja-JP' },
+  { code: 'ko', name: '한국어', sub: 'Korean', tl: 'ko', html: 'ko', locale: 'ko-KR' },
+  { code: 'zh', name: '简体中文', sub: 'Chinese (Simplified)', tl: 'zh-CN', html: 'zh-Hans', locale: 'zh-CN' },
+  { code: 'de', name: 'Deutsch', sub: 'German', tl: 'de', html: 'de', locale: 'de-DE' },
+];
+export const langInfo = code => LANGS.find(l => l.code === code) || LANGS[0];
+
+export function lang() { const c = store.settings.lang; return PACKS[c] ? c : 'mn'; }
 export function t(key, vars) {
-  let s = (DICT[lang()][key] ?? DICT.mn[key] ?? key);
+  const L = lang();
+  let s = PACKS[L].ui[key] ?? EN[key] ?? MN[key] ?? key;
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, v);
   return s;
 }
-export const genreName = g => (lang() === 'mn' ? GENRE_MN[g] || g : g);
-export const formatName = f => (f ? pick(FORMAT_MN, FORMAT_EN)[f] || f : '');
-export const statusName = s => (s ? pick(STATUS_MN, STATUS_EN)[s] || s : '');
-export const seasonName = s => (s ? pick(SEASON_MN, SEASON_EN)[s] || s : '');
-export const sourceName = s => (s ? pick(SOURCE_MN, SOURCE_EN)[s] || s.replace(/_/g, ' ') : '');
+const enumName = (kind, v, fb) => (v ? PACKS[lang()][kind][v] || PACKS.en[kind][v] || fb : '');
+export const genreName = g => PACKS[lang()].genre[g] || g;
+export const formatName = f => enumName('format', f, f);
+export const statusName = s => enumName('status', s, s);
+export const seasonName = s => enumName('season', s, s);
+export const sourceName = s => enumName('source', s, s && s.replace(/_/g, ' '));
 
 export function relTime(ts) {
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);

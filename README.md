@@ -1,17 +1,25 @@
 # Animore
 
-Anime info PWA (pure HTML/CSS/JS, no build step). Data by AniList.
+Anime info app (PWA). Pure HTML/CSS/JS, no build step. Data by AniList.
+Live at **https://animore.studio** · phone, tablet and desktop layouts · Mongolian / English · dark / light.
 
 ## Run locally
     python3 -m http.server 8000   # then open http://localhost:8000
 
-## Publish (GitHub Pages)
-Push this folder to a repo, then Settings → Pages → Deploy from branch → `main` / root.
-All paths are relative, so it works under `https://<user>.github.io/<repo>/`.
+## Hosting
+GitHub Pages, branch `main`, root folder. The custom domain is set by the `CNAME` file (`animore.studio`, DNS at Porkbun).
+All paths are relative, so the app also works under any sub-path.
 
-## AniList login (optional)
-Register a client at https://anilist.co/settings/developer, set the redirect URL to the exact URL of the hosted app,
-and put the client id in `js/config.js` (`ANILIST_CLIENT_ID`). Empty = the login button shows "coming soon".
+## AniList sign-in
+OAuth implicit grant: no backend, no client secret. The client id lives in `js/config.js` (`ANILIST_CLIENT_ID`).
+The Redirect URL in the AniList developer settings must be exactly `https://animore.studio/`.
+Only "Үзэх" (Planning) and "Үзсэн" (Completed) are synced; progress and ratings are not.
 
-## Updating
-Bump `VERSION` in `sw.js` on every release so installed apps refresh their cached files.
+## Releasing
+On every release bump `VERSION` in `sw.js` and `APP_VERSION` in `js/config.js`, and add any new JS file to the `SHELL` list in `sw.js`.
+Installed apps then offer the update.
+
+## Layout
+`index.html` · `css/styles.css` · `js/` (app, api, store, sync, i18n, router, ui, screens/) · `sw.js` · `manifest.webmanifest` · `icons/` · `fonts/` (Inter, self-hosted)
+
+Developer: IVE

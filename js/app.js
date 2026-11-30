@@ -216,6 +216,7 @@ async function setupSW() {
 
 // ---------- boot ----------
 async function boot() {
+  document.getElementById('seo-static')?.remove();                       // crawlable intro in index.html: not shown in the app
   applyTheme();
   buildTabs();
   const splash = $('splash');

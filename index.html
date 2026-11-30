@@ -3,8 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Animore</title>
-  <meta name="description" content="Animore — аниме мэдээлэл, тренд, шинэ улирал. Data by AniList.">
+  <title>Animore — Аниме мэдээлэл, тренд, шинэ улирал Монгол хэлээр</title>
+  <meta name="description" content="Animore бол Монгол хэл дээрх аниме апп: тренд болон шинэ улирлын анимег үзэж, жанраар хайж, үзэх жагсаалтаа хөтлөөрэй. Үнэгүй, бүртгэлгүй ашиглана. Data by AniList.">
+  <link rel="canonical" href="https://animore.studio/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Animore">
+  <meta property="og:locale" content="mn_MN">
+  <meta property="og:url" content="https://animore.studio/">
+  <meta property="og:title" content="Animore — Аниме мэдээлэл Монгол хэлээр">
+  <meta property="og:description" content="Тренд, шинэ улирлын аниме, жанраар хайх, үзэх жагсаалт. Үнэгүй аниме апп.">
+  <meta property="og:image" content="https://animore.studio/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Animore — Аниме мэдээлэл, тренд, шинэ улирал Монгол хэлээр">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Animore — Аниме мэдээлэл Монгол хэлээр">
+  <meta name="twitter:description" content="Тренд, шинэ улирлын аниме, жанраар хайх, үзэх жагсаалт. Үнэгүй аниме апп.">
+  <meta name="twitter:image" content="https://animore.studio/icons/og-image.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","@id":"https://animore.studio/#website","url":"https://animore.studio/","name":"Animore","inLanguage":"mn","description":"Монгол хэл дээрх аниме мэдээллийн апп"},
+    {"@type":"WebApplication","name":"Animore","url":"https://animore.studio/","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":["mn","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://animore.studio/icons/og-image.png"}
+  ]}
+  </script>
   <meta name="theme-color" content="#141414">
   <meta name="color-scheme" content="dark light">
   <meta name="mobile-web-app-capable" content="yes">
@@ -42,6 +64,21 @@
 <body>
   <div id="app">
     <main id="view" aria-live="polite"></main>
+    <!-- Crawlable intro for search engines and no-JS visitors; app.js removes it at start. -->
+    <article id="seo-static" style="max-width:720px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif">
+      <h1>Animore — Аниме мэдээлэл Монгол хэлээр</h1>
+      <p>Animore бол Монгол хэл дээрх үнэгүй аниме апп. Одоо хамгийн их үзэгдэж буй тренд аниме, шинэ улирлын гаралтууд, бүх цаг үеийн алдартай анимег нэг дороос үзээрэй.</p>
+      <h2>Animore-оор юу хийж болох вэ</h2>
+      <ul>
+        <li>Тренд болон шинэ улирлын анимег харах</li>
+        <li>Жанраар хайх: үйлдэл, романтик, уран зөгнөлт, аймшигт гэх мэт</li>
+        <li>Анги, үнэлгээ, студи, товч агуулгыг Монгол хэлээр унших</li>
+        <li>"Үзэх" ба "Үзсэн" жагсаалтаа хөтлөх, AniList-тэй синк хийх</li>
+        <li>Утас, таблет, компьютер дээр апп болгон суулгах</li>
+      </ul>
+      <p><a href="anime/">Бүх аниме: тренд, шинэ улирал, алдартай →</a></p>
+      <p><small>Data by <a href="https://anilist.co" rel="noopener">AniList</a> · <a href="privacy/">Нууцлалын бодлого</a></small></p>
+    </article>
     <div id="bottom-fade" aria-hidden="true"></div>
     <nav id="tabbar" aria-label="Main"></nav>
     <div id="splash" role="status" aria-label="Loading">
@@ -50,7 +87,7 @@
       <div class="bar"><i></i></div>
       <div class="credit">Data by AniList</div>
     </div>
-    <noscript><p style="padding:24px">Animore requires JavaScript.</p></noscript>
+    <noscript><style>#splash{display:none}</style></noscript>
   </div>
   <script type="module" src="js/app.js"></script>
 </body>

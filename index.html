@@ -64,7 +64,7 @@
 <body>
   <div id="app">
     <main id="view" aria-live="polite"></main>
-    <!-- Crawlable intro for search engines and no-JS visitors; app.js removes it at start. -->
+    <!-- Crawlable intro for search engines and no-JS visitors; removed right away when JS runs (inline, so an older cached app.js can't leave it on screen). -->
     <article id="seo-static" style="max-width:720px;margin:0 auto;padding:32px 20px;font:16px/1.6 system-ui,sans-serif">
       <h1>Animore — Аниме мэдээлэл Монгол хэлээр</h1>
       <p>Animore бол Монгол хэл дээрх үнэгүй аниме апп. Одоо хамгийн их үзэгдэж буй тренд аниме, шинэ улирлын гаралтууд, бүх цаг үеийн алдартай анимег нэг дороос үзээрэй.</p>
@@ -79,6 +79,7 @@
       <p><a href="anime/">Бүх аниме: тренд, шинэ улирал, алдартай →</a></p>
       <p><small>Data by <a href="https://anilist.co" rel="noopener">AniList</a> · <a href="privacy/">Нууцлалын бодлого</a></small></p>
     </article>
+    <script>document.getElementById('seo-static').remove()</script>
     <div id="bottom-fade" aria-hidden="true"></div>
     <nav id="tabbar" aria-label="Main"></nav>
     <div id="splash" role="status" aria-label="Loading">
